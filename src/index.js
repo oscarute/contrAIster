@@ -5,6 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { providers, getProvider } from "./providers/index.js";
 import { configPath, loadConfig, setDefaultProvider, setPref } from "./config.js";
+import { firstEnv } from "./env.js";
 import { pickModel, resolveProvider, savedModel } from "./models.js";
 
 // package.json sits one level up both in the npm package (src/) and in the .mcpb bundle (server/)
@@ -100,7 +101,7 @@ server.registerTool(
   async () => {
     const cfg = loadConfig();
     const lines = Object.values(providers).map((p) => {
-      const key = p.local ? "local, no key" : p.keyEnv.some((k) => process.env[k]) ? "key OK" : `no key (${p.keyEnv[0]})`;
+      const key = p.local ? "local, no key" : firstEnv(p.keyEnv) ? "key OK" : `no key (${p.keyEnv[0]})`;
       return `- ${p.id} [${key}]: model = ${savedModel(p) ?? `— (suggested: ${p.suggested})`}`;
     });
     return ok(`Preferred provider: ${resolveProvider()}${cfg.defaultProvider ? "" : " (automatic)"}\n${lines.join("\n")}\n\nConfig: ${configPath()}`);

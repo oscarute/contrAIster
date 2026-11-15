@@ -32,6 +32,17 @@ Add this to your MCP client's configuration, with the keys of the providers you 
 
 The first start downloads the package and can take several seconds; later starts are faster. `@latest` makes `npx` check for new versions; pin a version (e.g. `contraister@0.2.0`) if you prefer.
 
+### Claude plugin (Claude Code, Claude Desktop / Cowork)
+
+contrAIster is also packaged as a Claude plugin. In Claude Code, add this repository as a marketplace and install it:
+
+```
+/plugin marketplace add oscarute/contrAIster
+/plugin install contraister@contraister-plugins
+```
+
+Claude asks for your API keys in the plugin configuration (all optional; fill in only the providers you use; keys are stored as sensitive values). Requirements: Node.js 18+ and npm on your PATH, because Claude installs the plugin's two dependencies when it installs the plugin. The server runs locally, so it works in Claude Code and in Claude Desktop/Cowork sessions that run on your computer, but **not in claude.ai web chat**, which only supports remote MCP servers.
+
 ### Claude Desktop: one-click install (.mcpb)
 
 Download `contraister-<version>.mcpb` from the [latest release](https://github.com/oscarute/contrAIster/releases/latest) and open it with Claude Desktop (or drag it into Settings → Extensions). It asks for your API keys in a form (all optional; fill in only the providers you use) and needs no Node.js, JSON editing or terminal.
@@ -99,6 +110,11 @@ If `provider` is omitted, the saved default provider is used (`set_preferred_mod
 Priority: `model` passed in the call (e.g. when the user asks for a specific model) > environment variable (`<PROVIDER>_MODEL`, e.g. `GEMINI_MODEL`, `ANTHROPIC_MODEL`, `OPENROUTER_MODEL`) > preference saved in `~/.contraister/config.json` (override the path with `CONTRAISTER_CONFIG`).
 
 If none is set, the first call asks the user (if the MCP client supports elicitation) or tells the AI to ask the user and save the answer with `set_preferred_model`.
+
+## Data and privacy
+contrAIster runs entirely on your machine and has no server, telemetry or analytics. When you run `cross_check`, it sends the question, the answer under review and its review instructions **only to the provider you select**, using your own API key, and it also requests that provider's model list. The endpoints it can contact are: `generativelanguage.googleapis.com` (Gemini), `api.anthropic.com`, `api.openai.com`, `api.x.ai`, `api.mistral.ai`, `api.deepseek.com`, `api.groq.com`, `api.together.xyz`, `api.perplexity.ai`, `openrouter.ai`, and your own Ollama address (default `http://localhost:11434`). Nothing is sent to any other host.
+
+API keys are read from the environment of the server process and are never written to disk. The only file it writes is a small `config.json` with your preferred provider and model names (in the plugin's data folder for the Claude plugin, otherwise `~/.contraister/` or the path in `CONTRAISTER_CONFIG`). What each provider does with the data it receives is governed by its own terms. Full details: [PRIVACY.md](PRIVACY.md).
 
 ## Run from source
 ```

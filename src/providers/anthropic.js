@@ -1,8 +1,10 @@
+import { getEnv } from "../env.js";
+
 // Claude (Anthropic): its own API (/v1/messages), not OpenAI-compatible.
 const BASE = "https://api.anthropic.com/v1";
 
 function apiKey() {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = getEnv("ANTHROPIC_API_KEY");
   if (!key) throw new Error("Missing ANTHROPIC_API_KEY in the MCP server environment.");
   return key;
 }

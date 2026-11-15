@@ -1,7 +1,8 @@
 import { getPref, loadConfig, setPref } from "./config.js";
+import { firstEnv, getEnv } from "./env.js";
 import { providers } from "./providers/index.js";
 
-const hasKey = (p) => p.keyEnv.some((k) => process.env[k]);
+const hasKey = (p) => Boolean(firstEnv(p.keyEnv));
 
 // Provider: argument > saved default > first one with a key configured > gemini
 export function resolveProvider(id) {
@@ -12,7 +13,7 @@ export function resolveProvider(id) {
 }
 
 // Model: environment variable > saved preference. null if neither is set.
-export const savedModel = (p) => process.env[p.envModel] || getPref(p.id) || null;
+export const savedModel = (p) => getEnv(p.envModel) || getPref(p.id) || null;
 
 // First use without a preference: ask the user if the client supports elicitation. null otherwise.
 export async function elicitModel(server, p) {

@@ -1,9 +1,10 @@
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { getEnv } from "./env.js";
 
 // Persistent preferences: { defaultProvider, models: { <provider>: "<model>" } }
-export const configPath = () => process.env.CONTRAISTER_CONFIG || join(homedir(), ".contraister", "config.json");
+export const configPath = () => getEnv("CONTRAISTER_CONFIG") || join(homedir(), ".contraister", "config.json");
 
 export function loadConfig() {
   try {

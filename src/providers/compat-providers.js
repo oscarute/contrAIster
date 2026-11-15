@@ -1,4 +1,5 @@
 import { makeOpenAICompat } from "./openai-compat.js";
+import { getEnv } from "../env.js";
 
 // Models that are not text-to-text (audio, speech, moderation, embeddings...)
 const NON_CHAT = /(embed|tts|whisper|transcribe|moderation|guard|speech|rerank|image|vision-preview)/i;
@@ -69,7 +70,7 @@ export const perplexity = makeOpenAICompat({
 export const ollama = makeOpenAICompat({
   id: "ollama",
   label: "Ollama",
-  baseUrl: () => `${(process.env.OLLAMA_HOST || "http://localhost:11434").replace(/\/$/, "")}/v1`,
+  baseUrl: () => `${(getEnv("OLLAMA_HOST") || "http://localhost:11434").replace(/\/$/, "")}/v1`,
   keyEnv: [],
   envModel: "OLLAMA_MODEL",
   suggested: "llama3.2",

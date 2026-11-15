@@ -1,0 +1,27 @@
+{
+  "name": "contraister",
+  "displayName": "contrAIster",
+  "description": "Get a second opinion from other AI models: cross-check an answer with Gemini, Claude, OpenAI, Grok, Mistral, DeepSeek, Groq, Together, Perplexity, OpenRouter or a local Ollama, using your own API keys.",
+  "author": { "name": "oscarute", "url": "https://github.com/oscarute" },
+  "homepage": "https://github.com/oscarute/contrAIster",
+  "repository": "https://github.com/oscarute/contrAIster",
+  "license": "MIT",
+  "keywords": ["cross-check", "fact-checking", "multi-model", "mcp", "gemini", "openai", "openrouter"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/oscarute/contrAIster#readme",
+  "supportUrl": "https://github.com/oscarute/contrAIster/issues",
+  "privacyPolicyUrl": "https://github.com/oscarute/contrAIster/blob/main/PRIVACY.md",
+  "userConfig": {
+    "gemini_api_key": { "type": "string", "title": "Gemini API key", "description": "Optional. From https://aistudio.google.com/apikey", "sensitive": true },
+    "anthropic_api_key": { "type": "string", "title": "Anthropic (Claude) API key", "description": "Optional. From https://console.anthropic.com", "sensitive": true },
+    "openai_api_key": { "type": "string", "title": "OpenAI API key", "description": "Optional. From https://platform.openai.com/api-keys", "sensitive": true },
+    "xai_api_key": { "type": "string", "title": "xAI (Grok) API key", "description": "Optional. From https://console.x.ai", "sensitive": true },
+    "mistral_api_key": { "type": "string", "title": "Mistral API key", "description": "Optional. From https://console.mistral.ai", "sensitive": true },
+    "deepseek_api_key": { "type": "string", "title": "DeepSeek API key", "description": "Optional. From https://platform.deepseek.com", "sensitive": true },
+    "groq_api_key": { "type": "string", "title": "Groq API key", "description": "Optional. From https://console.groq.com/keys", "sensitive": true },
+    "together_api_key": { "type": "string", "title": "Together API key", "description": "Optional. From https://api.together.xyz/settings/api-keys", "sensitive": true },
+    "perplexity_api_key": { "type": "string", "title": "Perplexity API key", "description": "Optional. From https://www.perplexity.ai/settings/api", "sensitive": true },
+    "openrouter_api_key": { "type": "string", "title": "OpenRouter API key", "description": "Optional. From https://openrouter.ai/keys (one key for hundreds of models)", "sensitive": true },
+    "ollama_host": { "type": "string", "title": "Ollama address", "description": "Optional. Only for a local Ollama on a non-default address (default http://localhost:11434). No key needed.", "default": "http://localhost:11434" }
+  }
+}

@@ -5,7 +5,13 @@ import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
-const env = { ...process.env, CONTRAISTER_CONFIG: join(mkdtempSync(join(tmpdir(), "contraister-")), "config.json") };
+const env = {
+  ...process.env,
+  CONTRAISTER_CONFIG: join(mkdtempSync(join(tmpdir(), "contraister-")), "config.json"),
+  // As MCP hosts may pass optional, unset settings: empty, or an unresolved placeholder
+  OPENAI_API_KEY: "${user_config.openai_api_key}",
+  XAI_API_KEY: "",
+};
 const client = new Client({ name: "smoke", version: "0" });
 await client.connect(new StdioClientTransport({ command: "node", args: ["src/index.js"], env }));
 
@@ -14,7 +20,9 @@ console.log("Tools:", tools.map((t) => t.name).join(", "));
 
 const text = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
 
-console.log(await text("get_preferences"));
+const prefs = await text("get_preferences");
+console.log(prefs);
+if (/openai \[key OK\]|xai \[key OK\]/.test(prefs)) throw new Error("empty/placeholder keys must count as unset");
 
 // With no preferred model and no elicitation, cross_check must ask for one (without calling the network).
 const noPref = await client.callTool({ name: "cross_check", arguments: { question: "hi", answer: "hi", provider: "openai" } });

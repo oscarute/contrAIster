@@ -1,3 +1,5 @@
+import { firstEnv } from "../env.js";
+
 // Generic provider for any OpenAI-compatible API (/chat/completions): OpenAI, OpenRouter, xAI, Mistral...
 // Empty keyEnv = no key (e.g. local Ollama). baseUrl can be a function (evaluated on every call).
 // staticModels replaces GET /models for services that don't offer it (Perplexity).
@@ -8,7 +10,7 @@ export function makeOpenAICompat({
   const base = () => (typeof baseUrl === "function" ? baseUrl() : baseUrl);
   const apiKey = () => {
     if (!keyEnv.length) return null;
-    const key = keyEnv.map((k) => process.env[k]).find(Boolean);
+    const key = firstEnv(keyEnv);
     if (!key) throw new Error(`Missing ${keyEnv[0]} in the MCP server environment.`);
     return key;
   };

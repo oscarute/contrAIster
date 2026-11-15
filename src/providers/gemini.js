@@ -1,9 +1,11 @@
+import { firstEnv } from "../env.js";
+
 // Models that are not text-to-text (image, audio, agents, etc.)
 const NON_TEXT = /(tts|image|lyria|robotics|computer-use|transcribe|antigravity|deep-research|omni|nano-banana|embedding|aqa)/i;
 const BASE = "https://generativelanguage.googleapis.com/v1beta";
 
 function apiKey() {
-  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  const key = firstEnv(["GEMINI_API_KEY", "GOOGLE_API_KEY"]);
   if (!key) throw new Error("Missing GEMINI_API_KEY in the MCP server environment.");
   return key;
 }

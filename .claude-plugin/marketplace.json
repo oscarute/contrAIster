@@ -1,0 +1,12 @@
+{
+  "name": "contraister-plugins",
+  "description": "contrAIster: cross-check an AI's answers against other AI models",
+  "owner": { "name": "oscarute", "url": "https://github.com/oscarute" },
+  "plugins": [
+    {
+      "name": "contraister",
+      "source": "./",
+      "description": "Cross-check an answer with another AI model (Gemini, Claude, OpenAI, Grok, Mistral, DeepSeek, Groq, Together, Perplexity, OpenRouter, Ollama) using your own API keys."
+    }
+  ]
+}
