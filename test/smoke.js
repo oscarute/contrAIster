@@ -33,3 +33,15 @@ if (process.env.GEMINI_API_KEY) {
   console.log((await text("list_models", { provider: "gemini" })).split("\n").slice(0, 8).join("\n"));
 }
 await client.close();
+
+// The Claude plugin ships a copy of src/ in plugin/server/; it must be regenerated with `npm run build:plugin`.
+import { readdirSync, readFileSync as read } from "node:fs";
+const list = (d) => readdirSync(d, { recursive: true }).filter((f) => f.endsWith(".js")).sort();
+const strip = (s) => s.replace(/^#!.*\r?\n/, "").replace(/\r\n/g, "\n");
+const srcFiles = list("src");
+if (JSON.stringify(srcFiles) !== JSON.stringify(list("plugin/server"))) throw new Error("plugin/server is out of date: run npm run build:plugin");
+for (const f of srcFiles) if (strip(read(join("src", f), "utf8")) !== strip(read(join("plugin/server", f), "utf8"))) throw new Error(`plugin/server/${f} is out of date: run npm run build:plugin`);
+const pluginVersion = JSON.parse(read("plugin/.claude-plugin/plugin.json", "utf8")).version;
+const pkgVersion = JSON.parse(read("package.json", "utf8")).version;
+if (pluginVersion !== pkgVersion) throw new Error(`plugin version ${pluginVersion} != package.json ${pkgVersion}: run npm run build:plugin`);
+console.log("OK: plugin/ is in sync with src/");

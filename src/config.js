@@ -4,7 +4,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getEnv } from "./env.js";
 
 // Persistent preferences: { defaultProvider, models: { <provider>: "<model>" } }
-export const configPath = () => getEnv("CONTRAISTER_CONFIG") || join(homedir(), ".contraister", "config.json");
+// As a Claude plugin they live in the plugin's data folder, which survives plugin updates.
+export const configPath = () =>
+  getEnv("CONTRAISTER_CONFIG") ||
+  (process.env.CLAUDE_PLUGIN_DATA ? join(process.env.CLAUDE_PLUGIN_DATA, "config.json") : join(homedir(), ".contraister", "config.json"));
 
 export function loadConfig() {
   try {

@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "contraister",
-      "source": "./",
+      "source": "./plugin",
       "description": "Cross-check an answer with another AI model (Gemini, Claude, OpenAI, Grok, Mistral, DeepSeek, Groq, Together, Perplexity, OpenRouter, Ollama) using your own API keys."
     }
   ]

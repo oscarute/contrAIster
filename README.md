@@ -124,6 +124,8 @@ npm install
 ```
 Then point your client to `node /path/to/contrAIster/src/index.js` instead of the `npx` command. On Windows PowerShell, if you get "running scripts is disabled", use `npm.cmd install`, run it from `cmd`, or allow scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
+The Claude plugin lives in `plugin/` and ships a copy of `src/` in `plugin/server/`; after changing `src/` or the version, run `npm run build:plugin` and commit the result (`npm test` fails if it is out of date).
+
 Tests: `npm test` (no keys needed) and `npm run test:live` (calls each provider whose key is set in your environment).
 
 ## Adding another AI

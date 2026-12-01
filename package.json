@@ -7,7 +7,7 @@
   "bin": { "contraister": "src/index.js" },
   "files": ["src", "README.md", "LICENSE", ".env.example"],
   "engines": { "node": ">=18" },
-  "scripts": { "start": "node src/index.js", "test": "node test/smoke.js", "test:live": "node test/live.js", "build:mcpb": "node scripts/build-mcpb.js" },
+  "scripts": { "start": "node src/index.js", "test": "node test/smoke.js", "test:live": "node test/live.js", "build:mcpb": "node scripts/build-mcpb.js", "build:plugin": "node scripts/build-plugin.js" },
   "keywords": ["mcp", "model-context-protocol", "ai", "llm", "cross-check", "fact-checking", "gemini", "openai", "claude", "openrouter"],
   "author": "oscarute",
   "license": "MIT",
